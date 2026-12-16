@@ -96,7 +96,7 @@ export default async (req: Request, context: Context) => {
             customerEmail: customerInfo.email,
             totalItems: cart.reduce((sum: number, item: any) => sum + item.quantity, 0).toString(),
             totalAmount: cart.reduce((sum: number, item: any) => {
-              const price = item.productType === 'basic' ? 40 : 47;
+              const price = item.productType === 'basic' ? 50 : 57;
               return sum + (price * item.quantity);
             }, 0).toString()
           },
@@ -156,7 +156,7 @@ async function handleCheckoutSessionCompleted(session: any, cart?: any, customer
         productId: 'unknown',
         productType: 'basic',
         quantity: parseInt(session.metadata.totalItems) || 1,
-        price: parseFloat(session.metadata.totalAmount) || 40
+        price: parseFloat(session.metadata.totalAmount) || 50
       }];
       // Validate that we have required customer email
       if (!session.metadata.customerEmail || !session.metadata.customerEmail.trim()) {

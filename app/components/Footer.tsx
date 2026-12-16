@@ -4,15 +4,15 @@ import { TagMeLogoDark } from "./TagMeLogoDark";
 
 export function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-12">
-      <div className="container mx-auto px-4">
+    <footer className="relative bg-deep font-body text-[17px] leading-7 text-seaglass py-12">
+      <div className="coast-wrap">
         {/* Main Footer Content - Four Column Layout */}
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo */}
           <div>
             <div className="flex items-center mb-4">
               <TagMeLogoDark width={80} height={96} className="mr-8" />
-              <span className="text-white font-bold text-xl -ml-2" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+              <span className="-ml-2 font-display text-2xl font-bold text-foam">
                 connections
               </span>
             </div>
@@ -20,7 +20,7 @@ export function Footer() {
 
           {/* Company Info */}
           <div>
-            <p className="text-gray-300">
+            <p>
               Revolutionizing professional networking with innovative e-business cards.
             </p>
           </div>
@@ -28,21 +28,21 @@ export function Footer() {
           {/* Contact & Location */}
           <div>
             <div className="flex items-start space-x-3 mb-4">
-              <Mail className="h-5 w-5 text-green-400 mt-1" />
+              <Mail className="h-5 w-5 shrink-0 text-sprout mt-1" />
               <div>
                 <a 
                   href="mailto:contact@tagmeconnections.com" 
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-seaglass hover:text-foam transition-colors"
                 >
                   contact@tagmeconnections.com
                 </a>
               </div>
             </div>
             <div className="flex items-start space-x-3">
-              <MapPin className="h-5 w-5 text-green-400 mt-1" />
+              <MapPin className="h-5 w-5 shrink-0 text-sprout mt-1" />
               <div>
-                <p className="text-gray-300">Vancouver Island</p>
-                <p className="text-gray-300">British Columbia, Canada</p>
+                <p>Vancouver Island</p>
+                <p>British Columbia, Canada</p>
               </div>
             </div>
           </div>
@@ -51,17 +51,17 @@ export function Footer() {
           <div>
             <div className="space-y-2">
               <div>
-                <Link to="/about" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/about" className="text-seaglass hover:text-foam transition-colors">
                   About
                 </Link>
               </div>
               <div>
-                <Link to="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/privacy-policy" className="text-seaglass hover:text-foam transition-colors">
                   Privacy Policy
                 </Link>
               </div>
               <div>
-                <Link to="/terms-and-conditions" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/terms-and-conditions" className="text-seaglass hover:text-foam transition-colors">
                   Terms and Conditions
                 </Link>
               </div>
@@ -70,8 +70,8 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-          <p className="text-gray-400">
+        <div className="mt-8">
+          <p className="text-[15px]">
             © 2024 TagMe Connections. All rights reserved.
           </p>
         </div>

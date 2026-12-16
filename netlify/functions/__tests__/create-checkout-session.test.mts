@@ -152,7 +152,7 @@ describe('create-checkout-session', () => {
       url: 'http://localhost/.netlify/functions/create-checkout-session',
       body: {
         cart: [
-          { productType: 'basic', quantity: 1, price: 40 },
+          { productType: 'basic', quantity: 1, price: 50 },
         ],
         customerInfo: {
           email: 'test@example.com',

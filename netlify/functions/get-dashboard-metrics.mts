@@ -116,7 +116,7 @@ export default async (req: Request, _context: Context) => {
         total: totalRevenue,
         formatted: new Intl.NumberFormat('en-US', {
           style: 'currency',
-          currency: 'USD',
+          currency: 'CAD',
         }).format(totalRevenue),
       },
       customers: {

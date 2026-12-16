@@ -1,26 +1,23 @@
 export function FeaturesSection() {
   const features = [
     "Save paper.",
-    "Save space.", 
+    "Save space.",
     "Connect smarter."
   ];
 
   return (
-    <section className="py-16 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="text-center">
-          <div className="space-y-4">
-            {features.map((feature, index) => (
-              <h2 
-                key={index} 
-                className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 animate-fade-in-up hover:scale-105 transition-transform duration-300`}
-                style={{ animationDelay: `${index * 200 + 100}ms` }}
-              >
-                {feature}
-              </h2>
-            ))}
-          </div>
-        </div>
+    <section className="relative bg-spruce pt-[72px] pb-28">
+      <div className="coast-wrap">
+        {features.map((feature, index) => (
+          <h2
+            key={feature}
+            className={`font-display text-[clamp(42px,7vw,100px)] leading-[1.06] font-bold tracking-tight ${
+              index === features.length - 1 ? "text-sprout" : "text-foam"
+            }`}
+          >
+            {feature}
+          </h2>
+        ))}
       </div>
     </section>
   );

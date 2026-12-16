@@ -12,7 +12,7 @@ export function meta() {
 
 export default function Home() {
   return (
-  <main className="min-h-screen">
+  <main className="min-h-screen bg-mist font-body text-[17px] leading-[27px] text-moss">
         <HeroSection />
         <FeaturesSection />
         <TagMeCardsSection />

@@ -1,4 +1,5 @@
 import { cartDB, type CartItemDB } from './indexedDB';
+import { CARD_PRICES } from './pricing';
 
 export interface CartItem {
   productId: string;
@@ -11,6 +12,17 @@ export interface CartItem {
 }
 
 /**
+ * Carts are saved in the browser, so an older cart can hold an out-of-date price.
+ * Always show the current one, which is what Stripe charges.
+ */
+function withCurrentPrices(items: CartItem[]): CartItem[] {
+  return items.map((item) => ({
+    ...item,
+    price: CARD_PRICES[item.productType] ?? item.price,
+  }));
+}
+
+/**
  * Get all cart items, with migration from localStorage if needed
  */
 export async function getCart(): Promise<CartItem[]> {
@@ -20,7 +32,7 @@ export async function getCart(): Promise<CartItem[]> {
     
     // If IndexedDB has items, return them
     if (items && items.length > 0) {
-      return items as CartItem[];
+      return withCurrentPrices(items as CartItem[]);
     }
     
     // Otherwise, try to migrate from localStorage
@@ -35,7 +47,7 @@ export async function getCart(): Promise<CartItem[]> {
           }
           // Clear localStorage after migration
           localStorage.removeItem('cart');
-          return parsedCart as CartItem[];
+          return withCurrentPrices(parsedCart as CartItem[]);
         }
       } catch (e) {
         console.error('Failed to parse localStorage cart:', e);
