@@ -42,7 +42,7 @@ export default async (req: Request, context: Context) => {
     // Create line items for Stripe
     const lineItems = cart.map((item: any) => ({
       price_data: {
-        currency: 'usd',
+        currency: 'cad',
         product_data: {
           name: item.productType === 'basic' ? 'TAG Basic Card' : 'TAG Core Card',
           description: item.productType === 'basic' 
