@@ -1,45 +1,40 @@
-import { Button } from "./ui/button";
 import { AnimatedImage } from "./AnimatedImage";
+import { CoastTrees } from "./CoastArt";
 import { Link } from "react-router";
 
 export function HeroSection() {
   return (
-    <section className="relative bg-white py-20 lg:py-32">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left side - Text content */}
-          <div className="text-left">
-            {/* Main tagline */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
-              <span className="block animate-fade-in-up animation-delay-100">STAY</span>
-              <span className="block text-green-600 italic animate-fade-in-up animation-delay-300">Connected</span>
-            </h1>
-            
-            {/* Subtitle */}
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 animate-fade-in-up animation-delay-500">
-              Your brand in their pocket—always.
-            </p>
-            
-            {/* CTA Button */}
-            <Link to="/shop">
-              <Button size="lg" className="bg-black hover:bg-gray-800 text-white text-lg px-8 py-6 animate-fade-in-up animation-delay-700 hover:scale-105 transition-transform duration-300 pulse-glow">
-                Start Today
-              </Button>
-            </Link>
-          </div>
+    <section className="bg-haze">
+      <div className="coast-wrap grid items-start gap-10 pt-6 lg:grid-cols-2 lg:gap-14">
+        {/* Left side - Text content */}
+        <div className="pt-[clamp(8px,4vw,56px)]">
+          {/* Main tagline */}
+          <h1 className="mb-6 font-display text-[clamp(60px,7.4vw,106px)] leading-[0.95] font-extrabold tracking-tight text-spruce">
+            <span className="block">STAY</span>
+            <span className="block text-fern">Connected</span>
+          </h1>
 
-          {/* Right side - Image */}
-          <div className="flex justify-center lg:justify-end">
-            <AnimatedImage
-              src="/homepage-image-tagme.webp"
-              alt="Hands holding smartphone and TAG ME card demonstrating digital connection"
-              className="max-w-full h-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-500"
-              placeholderClassName="w-full max-w-md h-64 md:h-80 lg:h-96"
-              aspectRatio="auto"
-            />
-          </div>
+          {/* Subtitle */}
+          <p className="mb-8 text-2xl leading-[34px]">
+            Your brand in their pocket—always.
+          </p>
+
+          {/* CTA Button */}
+          <Link to="/shop" className="coast-btn">
+            Start Today
+          </Link>
         </div>
+
+        {/* Right side - Image */}
+        <AnimatedImage
+          src="/homepage-image-tagme.webp"
+          alt="Hands holding smartphone and TAG ME card demonstrating digital connection"
+          className="aspect-square w-full rounded-[28px] object-cover"
+          placeholderClassName="h-auto w-full rounded-[28px]"
+          aspectRatio="square"
+        />
       </div>
+      <CoastTrees className="mt-[clamp(-170px,-11vw,-40px)]" />
     </section>
   );
 }

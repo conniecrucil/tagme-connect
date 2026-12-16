@@ -1,7 +1,4 @@
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Textarea } from "../components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
+import { CoastTrees } from "../components/CoastArt";
 
 // Import image
 import contactForestStairs from "../../assets/contact-forest-stairs.jpg";
@@ -15,181 +12,150 @@ export function meta() {
 
 export default function Contact() {
   return (
-    <div className="pt-16">
-        {/* Hero Section with Image */}
-        <section className="relative py-20 bg-gradient-to-br from-green-50 to-green-100">
-          <div className="container mx-auto px-4">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              {/* Content */}
-              <div>
-                <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-                  Contact Us
-                </h1>
-                <p className="text-xl text-gray-600 mb-8">
-                  <strong>From solo creators to growing teams, there's a smarter (and greener) way to connect.</strong>
-                </p>
-                <div className="space-y-4">
-                  <p className="text-lg text-gray-700">
-                    <strong>Email:</strong> contact@tagmeconnections.com
-                  </p>
-                  <p className="text-lg text-gray-700">
-                    <strong>Phone:</strong> +1 (250) 686-1518
-                  </p>
+    <main className="bg-mist font-body text-[17px] leading-[27px] text-moss">
+      {/* Contact details and form */}
+      <section className="bg-haze">
+        <div className="coast-wrap grid items-start gap-12 pt-10 lg:grid-cols-2 lg:gap-[72px]">
+          <div className="pt-[clamp(0px,2vw,28px)]">
+            <h1 className="mb-6 font-display text-[clamp(56px,7.4vw,106px)] leading-[0.95] font-extrabold tracking-tight text-spruce">
+              Contact Us
+            </h1>
+            <p className="mb-8 text-[22px] leading-[33px]">
+              From solo creators to growing teams, there's a smarter (and greener) way to connect.
+            </p>
+            <div className="space-y-4 font-display text-[clamp(20px,2.1vw,28px)] leading-[1.3] font-semibold text-spruce">
+              <p>
+                <span className="block text-[17px] text-fern">Email</span>
+                <a href="mailto:contact@tagmeconnections.com" className="underline underline-offset-4 hover:text-fern">
+                  contact@tagmeconnections.com
+                </a>
+              </p>
+              <p>
+                <span className="block text-[17px] text-fern">Phone</span>
+                <a href="tel:+12506861518" className="underline underline-offset-4 hover:text-fern">
+                  +1 (250) 686-1518
+                </a>
+              </p>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="relative z-10 rounded-[28px] bg-foam p-[clamp(22px,3vw,40px)]">
+            <h2 className="mb-2 font-display text-[40px] leading-[46px] font-extrabold text-spruce">
+              Get in Touch
+            </h2>
+            <p className="mb-6">Fill out the form below and we'll get back to you shortly.</p>
+            <form className="space-y-[18px]">
+              {/* Name Fields */}
+              <div className="grid gap-[18px] sm:grid-cols-2">
+                <div>
+                  <label htmlFor="firstName" className="mb-1.5 block font-semibold text-spruce">
+                    First Name *
+                  </label>
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    required
+                    className="coast-field"
+                    placeholder="Your first name"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="lastName" className="mb-1.5 block font-semibold text-spruce">
+                    Last Name *
+                  </label>
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    required
+                    className="coast-field"
+                    placeholder="Your last name"
+                  />
                 </div>
               </div>
-              
-              {/* Image */}
-              <div className="relative">
-                <img 
-                  src={contactForestStairs} 
-                  alt="Forest stairs representing connection and growth" 
-                  className="w-full h-96 object-cover rounded-lg shadow-lg"
+
+              {/* Email */}
+              <div>
+                <label htmlFor="email" className="mb-1.5 block font-semibold text-spruce">
+                  Email *
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="text"
+                  required
+                  className="coast-field"
+                  placeholder="your.email@example.com"
                 />
               </div>
-            </div>
+
+              {/* Service Selection */}
+              <div>
+                <label htmlFor="service" className="mb-1.5 block font-semibold text-spruce">
+                  Service *
+                </label>
+                <select id="service" name="service" required className="coast-field">
+                  <option value="">Select a service</option>
+                  <option value="individual">Individual</option>
+                  <option value="teams">Teams</option>
+                </select>
+              </div>
+
+              {/* Message */}
+              <div>
+                <label htmlFor="message" className="mb-1.5 block font-semibold text-spruce">
+                  Message *
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={5}
+                  className="coast-field"
+                  placeholder="Tell us about your project or how we can help you..."
+                />
+              </div>
+
+              {/* Submit Button */}
+              <button type="submit" className="coast-btn w-full">
+                Send Message
+              </button>
+            </form>
           </div>
-        </section>
+        </div>
+        <CoastTrees className="mt-[clamp(-120px,-7vw,-20px)]" />
+      </section>
 
-        {/* Contact Form */}
-        <section className="py-20">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto">
-              <Card className="border-2 border-green-200">
-                <CardHeader className="text-center">
-                  <CardTitle className="text-3xl font-bold text-green-700 mb-4">
-                    Get in Touch
-                  </CardTitle>
-                  <CardDescription className="text-lg text-gray-600">
-                    Fill out the form below and we'll get back to you shortly.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <form className="space-y-6">
-                    {/* Name Fields */}
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
-                          First Name *
-                        </label>
-                        <Input 
-                          id="firstName" 
-                          name="firstName" 
-                          type="text" 
-                          required 
-                          className="w-full"
-                          placeholder="Your first name"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
-                          Last Name *
-                        </label>
-                        <Input 
-                          id="lastName" 
-                          name="lastName" 
-                          type="text" 
-                          required 
-                          className="w-full"
-                          placeholder="Your last name"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                        Email *
-                      </label>
-                      <Input 
-                        id="email" 
-                        name="email" 
-                        type="text" 
-                        required 
-                        className="w-full"
-                        placeholder="your.email@example.com"
-                      />
-                    </div>
-
-                    {/* Service Selection */}
-                    <div>
-                      <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-2">
-                        Service *
-                      </label>
-                      <select 
-                        id="service" 
-                        name="service" 
-                        required 
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      >
-                        <option value="">Select a service</option>
-                        <option value="individual">Individual</option>
-                        <option value="teams">Teams</option>
-                      </select>
-                    </div>
-
-                    {/* Message */}
-                    <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                        Message *
-                      </label>
-                      <Textarea 
-                        id="message" 
-                        name="message" 
-                        required 
-                        rows={6}
-                        className="w-full"
-                        placeholder="Tell us about your project or how we can help you..."
-                      />
-                    </div>
-
-                    {/* Submit Button */}
-                    <div className="pt-4">
-                      <Button 
-                        type="submit" 
-                        className="w-full bg-green-600 hover:bg-green-700 text-white py-3 text-lg"
-                      >
-                        Send Message
-                      </Button>
-                    </div>
-                  </form>
-                </CardContent>
-              </Card>
-            </div>
+      {/* Thank You Message and Contact Info */}
+      <section className="relative bg-spruce pt-14 pb-24 text-seaglass">
+        <div className="coast-wrap grid gap-10 md:grid-cols-3 md:gap-16">
+          <div>
+            <h2 className="mb-3 font-display text-[34px] leading-10 font-bold text-foam">Thank you!</h2>
+            <p>We appreciate you reaching out and will get back to you as soon as possible.</p>
           </div>
-        </section>
-
-        {/* Thank You Message */}
-        <section className="py-16 bg-green-50">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-green-700 mb-4">
-              Thank you!
-            </h2>
-            <p className="text-lg text-gray-600">
-              We appreciate you reaching out and will get back to you as soon as possible.
+          <div>
+            <h3 className="mb-3 font-display text-[34px] leading-10 font-bold text-foam">Location</h3>
+            <p>
+              Vancouver Island<br />
+              British Columbia, Canada
             </p>
           </div>
-        </section>
-
-        {/* Contact Info */}
-        <section className="py-16 bg-gray-900 text-white">
-          <div className="container mx-auto px-4">
-            <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Location</h3>
-                <p className="text-gray-300">
-                  Vancouver Island<br />
-                  British Columbia, Canada
-                </p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Contact</h3>
-                <p className="text-gray-300">
-                  contact@tagmeconnections.com
-                </p>
-              </div>
-            </div>
+          <div>
+            <h3 className="mb-3 font-display text-[34px] leading-10 font-bold text-foam">Contact</h3>
+            <a href="mailto:contact@tagmeconnections.com" className="underline underline-offset-4 hover:text-foam">
+              contact@tagmeconnections.com
+            </a>
           </div>
-        </section>
-    </div>
+        </div>
+      </section>
+
+      <img
+        src={contactForestStairs}
+        alt="Forest stairs representing connection and growth"
+        className="block h-[clamp(280px,40vw,580px)] w-full object-cover object-[center_90%]"
+      />
+    </main>
   );
 }
