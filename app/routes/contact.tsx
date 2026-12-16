@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from "react";
 import { CoastTrees } from "../components/CoastArt";
 
 // Import image
@@ -11,6 +12,40 @@ export function meta() {
 }
 
 export default function Contact() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
+
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    setStatus("sending");
+    setError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const result = await response.json().catch(() => null);
+
+      if (response.ok && result?.success) {
+        setStatus("sent");
+        return;
+      }
+      setError(
+        response.status === 400 && result?.error
+          ? result.error
+          : "Sorry, your message didn't send. Please try again in a minute, or email us at contact@tagmeconnections.com."
+      );
+    } catch {
+      setError("Sorry, your message didn't send. Please check your connection and try again, or email us at contact@tagmeconnections.com.");
+    }
+    setStatus("idle");
+  };
+
   return (
     <main className="bg-mist font-body text-[17px] leading-[27px] text-moss">
       {/* Contact details and form */}
@@ -45,7 +80,17 @@ export default function Contact() {
               Get in Touch
             </h2>
             <p className="mb-6">Fill out the form below and we'll get back to you shortly.</p>
-            <form className="space-y-[18px]">
+            {status === "sent" ? (
+              <p role="status" className="rounded-[10px] bg-seaglass px-5 py-4 text-lg font-semibold text-spruce">
+                Your message has been sent. We'll get back to you as soon as possible.
+              </p>
+            ) : (
+            <form className="space-y-[18px]" onSubmit={handleSubmit}>
+              {/* Hidden from people; only bots fill this in */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="fax">Fax</label>
+                <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               {/* Name Fields */}
               <div className="grid gap-[18px] sm:grid-cols-2">
                 <div>
@@ -56,6 +101,7 @@ export default function Contact() {
                     id="firstName"
                     name="firstName"
                     type="text"
+                    maxLength={100}
                     required
                     className="coast-field"
                     placeholder="Your first name"
@@ -69,6 +115,7 @@ export default function Contact() {
                     id="lastName"
                     name="lastName"
                     type="text"
+                    maxLength={100}
                     required
                     className="coast-field"
                     placeholder="Your last name"
@@ -84,7 +131,8 @@ export default function Contact() {
                 <input
                   id="email"
                   name="email"
-                  type="text"
+                  type="email"
+                  maxLength={254}
                   required
                   className="coast-field"
                   placeholder="your.email@example.com"
@@ -113,16 +161,23 @@ export default function Contact() {
                   name="message"
                   required
                   rows={5}
+                  maxLength={5000}
                   className="coast-field"
                   placeholder="Tell us about your project or how we can help you..."
                 />
               </div>
 
               {/* Submit Button */}
-              <button type="submit" className="coast-btn w-full">
-                Send Message
+              {error && (
+                <p role="alert" className="rounded-[10px] border-2 border-[#a3312a] bg-white px-4 py-3 font-semibold text-[#8a2720]">
+                  {error}
+                </p>
+              )}
+              <button type="submit" disabled={status === "sending"} className="coast-btn w-full disabled:opacity-70">
+                {status === "sending" ? "Sending..." : "Send Message"}
               </button>
             </form>
+            )}
           </div>
         </div>
         <CoastTrees className="mt-[clamp(-120px,-7vw,-20px)]" />
