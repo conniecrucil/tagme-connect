@@ -97,7 +97,7 @@ export function generateCustomerConfirmationEmail(data: CustomerConfirmationEmai
   const { session, customerData, cart, s3Urls = [] } = data;
 
   const totalAmount = cart.reduce((sum: number, item: any) => {
-    const price = item.productType === 'basic' ? 40 : 47;
+    const price = item.productType === 'basic' ? 50 : 57;
     return sum + (price * item.quantity);
   }, 0);
 

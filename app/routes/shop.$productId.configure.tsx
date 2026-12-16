@@ -12,6 +12,7 @@ import { primaryActions as availablePrimaryActions, secondaryActions as availabl
 import SortableActionsList from "~/components/SortableActionsList";
 import MobileCardPreview from "~/components/MobileCardPreview";
 import { addToCart } from "~/lib/cartUtils";
+import { CARD_PRICES } from "~/lib/pricing";
 import { configurationDB } from "~/lib/indexedDB";
 
 export function meta({ params }: { params: { productId: string } }) {
@@ -219,7 +220,7 @@ export default function ConfigureProduct() {
         quantity: quantity,
         configuration: finalConfiguration,
         url: isBasicCard ? vCardData.website : undefined, // Include URL for basic cards
-        price: productId === 'tag-basic-card' ? 40 : 47,
+        price: productId === 'tag-basic-card' ? CARD_PRICES.basic : CARD_PRICES.core,
         id: `${productId === 'tag-basic-card' ? 'basic' : 'core'}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}` // Unique ID for each configuration
       };
 
@@ -985,7 +986,7 @@ export default function ConfigureProduct() {
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-base font-medium transition-colors"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? 'Adding to Cart...' : `Add to Cart - $${((productId === 'tag-basic-card' ? 40 : 47) * quantity).toFixed(2)}`}
+                    {isSubmitting ? 'Adding to Cart...' : `Add to Cart - $${((productId === 'tag-basic-card' ? CARD_PRICES.basic : CARD_PRICES.core) * quantity).toFixed(2)}`}
                   </Button>
                 </CardContent>
               </Card>

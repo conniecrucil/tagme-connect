@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
 import { addToCart } from "~/lib/cartUtils";
+import { CARD_PRICES } from "~/lib/pricing";
 import { configurationDB } from "~/lib/indexedDB";
 
 export function meta({ params }: { params: { productId: string } }) {
@@ -128,7 +129,7 @@ export default function ProductDetail() {
           productType: 'basic',
           images: images
         },
-        price: 40,
+        price: CARD_PRICES.basic,
         id: `basic-${Date.now()}-${Math.random().toString(36).substr(2, 9)}` // Unique ID for each configuration
       };
 
@@ -178,7 +179,7 @@ export default function ProductDetail() {
           productType: 'core' as const,
           quantity: quantity,
           configuration: updatedConfiguration,
-          price: 47,
+          price: CARD_PRICES.core,
           id: `core-${Date.now()}-${Math.random().toString(36).substr(2, 9)}` // Unique ID for each configuration
         };
 
@@ -388,7 +389,7 @@ export default function ProductDetail() {
                       onClick={handleAddToCart}
                       className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 text-lg rounded"
                     >
-                      Add to Cart - ${(40 * quantity).toFixed(2)}
+                      Add to Cart - ${(CARD_PRICES.basic * quantity).toFixed(2)}
                     </button>
                   </div>
                 </div>
@@ -502,7 +503,7 @@ export default function ProductDetail() {
                         onClick={handleAddToCart}
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 text-lg rounded"
                       >
-                        Add to Cart - ${(47 * quantity).toFixed(2)}
+                        Add to Cart - ${(CARD_PRICES.core * quantity).toFixed(2)}
                       </button>
                     </div>
                   )}
