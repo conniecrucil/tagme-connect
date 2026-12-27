@@ -5,7 +5,7 @@ import { CoastTide, CoastTrees } from "~/components/CoastArt";
 export function meta() {
   return [
     { title: "Shop - TagMe Connections" },
-    { name: "description", content: "Shop smart NFC business cards. Choose between TAG Basic Card for simple links or TAG Core Card for complete digital profiles. Connect instantly with tap technology." },
+    { name: "description", content: "Request smart NFC business cards. Choose between TAG Basic Card for simple links or TAG Core Card for complete digital profiles. Connect instantly with tap technology." },
   ];
 }
 
@@ -59,7 +59,7 @@ export default function Shop() {
         <div className="coast-wrap">
           <h2 className="coast-title mb-3 text-foam">Choose Your Perfect Card</h2>
           <p className="mb-10 max-w-[640px] text-[19px] leading-[31px]">
-            From simple links to complete profiles, we have the right solution for your networking needs.
+            From simple links to complete profiles, we have the right solution for your networking needs. Request your card and we'll send you a secure payment link by email.
           </p>
 
           <div className="grid gap-8 md:grid-cols-2">

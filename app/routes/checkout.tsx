@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, redirect, useNavigate } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
@@ -12,6 +12,11 @@ export function meta() {
     { title: "Checkout - TagMe Connections" },
     { name: "description", content: "Complete your smart business card purchase securely with Stripe. Enter your shipping information and payment details." },
   ];
+}
+
+// Self-serve purchasing is off: customers request a card and get a payment link by email.
+export function clientLoader() {
+  return redirect("/shop/tag-basic-card/request");
 }
 
 export default function Checkout() {

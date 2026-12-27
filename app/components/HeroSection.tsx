@@ -23,6 +23,9 @@ export function HeroSection() {
           <Link to="/shop" className="coast-btn">
             Start Today
           </Link>
+          <p className="mt-5 max-w-[440px]">
+            Choose your card, send us a request, and we'll email you a secure payment link.
+          </p>
         </div>
 
         {/* Right side - Image */}
