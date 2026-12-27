@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router";
+import { Link, redirect, useParams, useNavigate } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
@@ -25,6 +25,11 @@ export function meta({ params }: { params: { productId: string } }) {
     { title: `Configure ${productName} - TagMe Connections` },
     { name: "description", content: description },
   ];
+}
+
+// Self-serve purchasing is off: customers request a card and get a payment link by email.
+export function clientLoader({ params }: { params: { productId: string } }) {
+  return redirect(`/shop/${params.productId}/request`);
 }
 
 export default function ConfigureProduct() {

@@ -39,7 +39,7 @@ export default function ProductLayout() {
   }
 
   return (
-    <ConfigurationProvider product={product}>
+    <ConfigurationProvider product={product} restoreSaved={false}>
       <div className="min-h-screen bg-background">
         <Outlet />
       </div>

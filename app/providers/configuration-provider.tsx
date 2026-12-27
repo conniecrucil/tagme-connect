@@ -126,12 +126,15 @@ export const availableActions = allAvailableActions;
 interface ConfigurationProviderProps {
   children: ReactNode;
   product?: ProductData | null;
+  /** Set to false to ignore a configuration saved in the browser earlier. */
+  restoreSaved?: boolean;
 }
 
 // Configuration Provider Component
 export function ConfigurationProvider({
   children,
-  product: providedProduct
+  product: providedProduct,
+  restoreSaved = true
 }: ConfigurationProviderProps) {
   const { productId } = useParams();
 
@@ -196,7 +199,7 @@ export function ConfigurationProvider({
 
   // Load configuration from localStorage on mount
   useEffect(() => {
-    if (productId && productId !== 'admin-edit') {
+    if (restoreSaved && productId && productId !== 'admin-edit') {
       loadConfiguration();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

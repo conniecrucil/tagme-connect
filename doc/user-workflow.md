@@ -1,5 +1,11 @@
 # User Purchase Workflow - Netlify POC
 
+> **Current flow:** self-serve purchasing is switched off. Customers fill in the form at
+> `/shop/{productId}/request`, which emails contact@tagmeconnections.com through
+> `netlify/functions/send-card-request.mts`. The payment link is then sent by hand.
+> `/cart`, `/checkout` and `/shop/{productId}/configure` redirect to that form.
+> The steps below describe the earlier self-serve flow, whose code is still in the project.
+
 ## Overview
 This document outlines the complete user journey for purchasing smart business cards through the Netlify POC application. The workflow includes product selection, configuration, cart management, validation, payment processing, and post-purchase notifications.
 

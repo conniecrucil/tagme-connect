@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { completeStripeCheckout, waitForPaymentCompletion } from './utils/stripe-helpers';
 
-test.describe('TAG Core Card Purchase Workflow', () => {
+// Skipped while self-serve purchasing is off. See card-request.spec.ts for the current flow.
+test.describe.skip('TAG Core Card Purchase Workflow', () => {
   test('User can create TAG Core Card', async ({ page }) => {
     // Navigate directly to the TAG Core Card configure page
     await page.goto('/shop/tag-core-card/configure');

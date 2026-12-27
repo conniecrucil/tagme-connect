@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { completeStripeCheckout, waitForPaymentCompletion } from './utils/stripe-helpers';
 
-test.describe('Basic Card Purchase Workflow', () => {
+// Skipped while self-serve purchasing is off. See card-request.spec.ts for the current flow.
+test.describe.skip('Basic Card Purchase Workflow', () => {
   test('User can purchase basic card', async ({ page }) => {
     // Navigate to the shop
     await page.goto('/shop');
